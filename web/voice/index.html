@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="be">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Уголас · Размоўны 19EC0</title>
+  <meta name="description" content="Паслухайце свой тэкст па-беларуску голасам «Размоўны». Праверце націскі і спампуйце запіс у WAV. Тэкст застаецца на вашай прыладзе.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23006956'/%3E%3Cpath d='M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .settings { display: block }
+    .voice { white-space: nowrap }
+    .voice code { font: 600 .87em ui-monospace, monospace; color: #006956; letter-spacing: .03em }
+    .downloads { display: flex; flex-wrap: wrap; gap: 6px 20px }
+    .downloads:empty { display: none }
+    footer a { text-underline-offset: 3px }
+    .examples [aria-pressed="true"] { background: #006956; color: white }
+    #marked { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid #dfe7e1; font-size: 17px; line-height: 1.7; color: #536860; overflow-wrap: anywhere }
+    #marked:empty { display: none }
+    #marked span { border-radius: 5px; padding: 1px 2px }
+    #marked .now { background: #dff1e8; color: #142e2a }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#006956"/>
+        <path d="M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>Уго́лас</strong>
+      <span>Бэта · 0.1.0</span>
+    </header>
+    <h1>Агучыць па-беларуску</h1>
+    <p>Голас <span class="voice">«Размоўны» <code>19EC0</code></span> чытае ваш тэкст на прыладзе. Інтэрнэт для чытання не патрэбны.</p>
+    <form>
+      <div class="examples">
+        <label for="text">Тэкст</label>
+        <button type="button" data-example="scene">Сцэна</button>
+        <button type="button" data-example="stress">Націскі</button>
+        <button type="button" data-example="book">Кніга</button>
+        <button type="button" data-example="news">Навіны</button>
+        <button type="button" data-example="route">Маршрут</button>
+      </div>
+      <textarea id="text" maxlength="4000" rows="5" spellcheck="false" placeholder="Напішыце або ўстаўце тэкст…" required></textarea>
+      <div class="text-tools">
+        <button type="button" id="clear">Ачысціць</button>
+        <span id="counter"></span>
+      </div>
+      <div class="settings">
+        <div>
+          <label for="speed">Тэмп <output id="tempo" for="speed"></output></label>
+          <input type="range" id="speed" min="0.75" max="1.5" step="0.05" value="1">
+        </div>
+      </div>
+      <div class="player">
+        <button id="speak" type="submit">Агучыць</button>
+        <canvas height="42" aria-hidden="true"></canvas>
+        <a id="save" download="uholas-19EC0.wav" aria-disabled="true">Спампаваць WAV</a>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="marked" aria-label="Тэкст з націскамі, як ён прачытаны"></div>
+    </form>
+    <footer>
+      <span>Каб выправіць націск, пастаўце яго ў тэксце над галоснай, як у «мае́ ключы» ці «хто ма́е».</span>
+      <div class="downloads"><!-- downloads --></div>
+      <span id="credit">Tiny Voca · OmniVoice-BE · ZONOS3 · BelG2P і BelVoice (LGPL 3.0) · GrammarDB · Вікіпедыя · <a id="origin" href="NOTICE.md" target="_blank" rel="noopener">Паходжанне і ліцэнзіі</a></span>
+    </footer>
+    <noscript>Для сінтэзу патрэбны JavaScript.</noscript>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

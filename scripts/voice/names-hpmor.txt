@@ -1,0 +1,8 @@
+# Example overrides for names. Case matters.
+Ве́рэс
+Га́ры
+По́тэр
+Пяту́нія
+Пяту́ніяй
+Пяту́ніі
+Э́ванс
